@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembukuan ARTA FORTUNA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+    <header class="bg-emerald-600 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            
+            <div class="flex items-center gap-3">
+                <img src="https://github.com/artafortuna/website1/blob/main/1779374078922.png?raw=true" alt="Logo Arta Fortuna" class="w-10 h-10 rounded-full border-2 border-white/50 object-cover shadow-sm">
+                
+                <h1 class="text-xl font-bold tracking-wide">
+                    ARTA FORTUNA - SISTEM PEMBUKUAN
+                </h1>
+            </div>
+
+            <span class="text-sm bg-emerald-700 px-3 py-1 rounded-full font-medium shadow-inner">PPH 0.5% Terintegrasi</span>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="space-y-6">
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 transition-colors duration-200">
+                <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center border-b dark:border-slate-700 pb-2">
+                    <i class="fa-solid fa-square-plus text-emerald-600 mr-2"></i> Tambah Transaksi
+                </h2>
+                
+                <form id="bookkeepingForm" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Tanggal</label>
+                        <input type="date" id="input-tanggal" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500 dark:text-white" required>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Nama Produk / Voucher</label>
+                        <input type="text" id="input-produk" placeholder="Contoh: 86 Diamonds MLBB" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500 dark:text-white" required>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Omzet (Harga Jual)</label>
+                        <div class="relative rounded-xl shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <span class="text-slate-400 dark:text-slate-300 text-sm">Rp</span>
+                            </div>
+                            <input type="number" id="input-omzet" placeholder="0" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500 dark:text-white" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Modal (Harga Kulakan)</label>
+                        <div class="relative rounded-xl shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <span class="text-slate-400 dark:text-slate-300 text-sm">Rp</span>
+                            </div>
+                            <input type="number" id="input-modal" placeholder="0" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500 dark:text-white" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">Catatan Keterangan</label>
+                        <input type="text" id="input-catatan" placeholder="Contoh: via WA / Buyer: Andi" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500 dark:text-white">
+                    </div>
+
+                    <div class="bg-slate-50 dark:bg-slate-700/50 p-4 rounded-xl space-y-2 border border-dashed border-slate-300 dark:border-slate-600 text-xs text-slate-600 dark:text-slate-300">
+                        <div class="flex justify-between">
+                            <span>Estimasi PPh (0.5%):</span>
+                            <span class="font-semibold text-amber-600 dark:text-amber-500" id="live-pph">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between border-t dark:border-slate-600 pt-2">
+                            <span class="font-medium text-slate-800 dark:text-slate-200">Estimasi Laba Bersih:</span>
+                            <span class="font-bold text-emerald-600 dark:text-emerald-400" id="live-laba">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition duration-150 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i> Simpan ke Jurnal
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-6">
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 transition-colors">
+                    <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider block">Total Omzet</span>
+                    <span class="text-sm md:text-base font-bold text-slate-900 dark:text-white block mt-1" id="total-omzet">Rp 0</span>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 transition-colors">
+                    <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider block">Total Modal</span>
+                    <span class="text-sm md:text-base font-bold text-slate-900 dark:text-white block mt-1" id="total-modal">Rp 0</span>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 transition-colors">
+                    <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider block">Total PPh (0.5%)</span>
+                    <span class="text-sm md:text-base font-bold text-amber-600 dark:text-amber-500 block mt-1" id="total-pph">Rp 0</span>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-sm border border-emerald-200 dark:border-emerald-800 bg-emerald-50/30 dark:bg-emerald-900/20 transition-colors">
+                    <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-500 uppercase tracking-wider block">Total Laba Bersih</span>
+                    <span class="text-base md:text-lg font-bold text-emerald-600 dark:text-emerald-400 block mt-1" id="total-laba">Rp 0</span>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden transition-colors">
+                <div class="p-5 border-b border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <h3 class="font-bold text-slate-900 dark:text-white flex items-center">
+                        <i class="fa-solid fa-table-list text-emerald-600 mr-2"></i> Jurnal Transaksi
+                    </h3>
+                    
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <select id="filter-bulan" class="bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-xs rounded-lg px-3 py-1.5 focus:outline-none focus:border-emerald-500 w-full sm:w-auto">
+                            <option value="all">Semua Bulan</option>
+                        </select>
+                        <button onclick="clearAllData()" class="text-xs text-red-500 hover:text-red-700 dark:hover:text-red-400 font-medium whitespace-nowrap">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Hapus Semua
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 dark:bg-slate-700/50 text-slate-400 dark:text-slate-400 font-bold text-[11px] uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">
+                                <th class="p-4">Tanggal</th>
+                                <th class="p-4">Produk</th>
+                                <th class="p-4">Catatan</th>
+                                <th class="p-4 text-right">Omzet</th>
+                                <th class="p-4 text-right">Modal</th>
+                                <th class="p-4 text-right">PPh (0.5%)</th>
+                                <th class="p-4 text-right text-emerald-600 dark:text-emerald-500">Laba Bersih</th>
+                                <th class="p-4 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body" class="text-xs divide-y divide-slate-100 dark:divide-slate-700">
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="empty-state" class="p-8 text-center text-slate-400 dark:text-slate-500 hidden">
+                    <i class="fa-solid fa-folder-open text-3xl mb-2 block text-slate-300 dark:text-slate-600"></i>
+                    Belum ada data pembukuan pada periode ini.
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-gray-950 dark:bg-black text-gray-500 text-xs py-6 mt-12 border-t border-gray-800 text-center transition-colors">
+        <p>&copy; 2026 ARTA FORTUNA. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Floating Theme Toggle Button -->
+    <button id="theme-toggle" class="fixed bottom-6 right-6 bg-slate-800 dark:bg-emerald-600 hover:bg-slate-900 dark:hover:bg-emerald-700 text-white p-3 rounded-full w-12 h-12 flex items-center justify-center transition shadow-lg z-50">
+        <i class="fa-solid fa-moon text-lg" id="theme-icon"></i>
+    </button>
+
+    <script>
+        // Set default tanggal hari ini
+        document.getElementById('input-tanggal').value = new Date().toISOString().substring(0, 10);
+
+        // Inisialisasi data dari LocalStorage
+        let dataPembukuan = JSON.parse(localStorage.getItem('pembukuan_arta')) || [];
+
+        // Element Input & Filter
+        const inputOmzet = document.getElementById('input-omzet');
+        const inputModal = document.getElementById('input-modal');
+        const livePph = document.getElementById('live-pph');
+        const liveLaba = document.getElementById('live-laba');
+        const filterBulan = document.getElementById('filter-bulan');
+
+        // Dark Mode Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+
+        if (localStorage.getItem('theme') === 'dark') {
+            html.classList.add('dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            if (html.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+
+        // Format Rupiah
+        function formatRupiah(angka) {
+            return 'Rp ' + parseFloat(angka).toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        }
+
+        // Hitung Live
+        function hitungKalkulasiLive() {
+            const omzet = parseFloat(inputOmzet.value) || 0;
+            const modal = parseFloat(inputModal.value) || 0;
+            const pph = omzet * 0.005;
+            const labaBersih = omzet - modal - pph;
+            livePph.innerText = formatRupiah(pph);
+            liveLaba.innerText = formatRupiah(labaBersih);
+        }
+        inputOmzet.addEventListener('input', hitungKalkulasiLive);
+        inputModal.addEventListener('input', hitungKalkulasiLive);
+
+        // Update Pilihan Filter Bulan
+        function updateFilterOptions() {
+            const currentFilter = filterBulan.value;
+            filterBulan.innerHTML = '<option value="all">Semua Bulan</option>';
+            
+            // Ambil bulan unik dari data (format YYYY-MM)
+            const uniqueMonths = [...new Set(dataPembukuan.map(item => item.tanggal.substring(0, 7)))].sort().reverse();
+            
+            uniqueMonths.forEach(month => {
+                const [year, monthNum] = month.split('-');
+                const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+                const monthName = `${monthNames[parseInt(monthNum) - 1]} ${year}`;
+                
+                const option = document.createElement('option');
+                option.value = month;
+                option.innerText = monthName;
+                filterBulan.appendChild(option);
+            });
+            
+            // Kembalikan value sebelumnya jika masih ada di list
+            if ([...filterBulan.options].some(opt => opt.value === currentFilter)) {
+                filterBulan.value = currentFilter;
+            }
+        }
+
+        filterBulan.addEventListener('change', renderDashboard);
+
+        // Render Dashboard
+        function renderDashboard() {
+            updateFilterOptions();
+            
+            const tbody = document.getElementById('table-body');
+            const emptyState = document.getElementById('empty-state');
+            tbody.innerHTML = "";
+
+            const selectedMonth = filterBulan.value;
+            const filteredData = selectedMonth === 'all' 
+                ? dataPembukuan 
+                : dataPembukuan.filter(item => item.tanggal.startsWith(selectedMonth));
+
+            if (filteredData.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            let totalOmzet = 0, totalModal = 0, totalPph = 0, totalLaba = 0;
+
+            filteredData.forEach((item) => {
+                // Cari index asli dari data untuk fungsi Hapus
+                const originalIndex = dataPembukuan.indexOf(item);
+                
+                totalOmzet += item.omzet;
+                totalModal += item.modal;
+                totalPph += item.pph;
+                totalLaba += item.laba;
+
+                const teksCatatan = item.catatan ? item.catatan : '-';
+
+                const row = document.createElement('tr');
+                row.className = "hover:bg-slate-50/80 dark:hover:bg-slate-700/50 transition font-medium text-slate-700 dark:text-slate-300";
+                row.innerHTML = `
+                    <td class="p-4">${item.tanggal}</td>
+                    <td class="p-4 font-semibold text-slate-900 dark:text-white">${item.produk}</td>
+                    <td class="p-4 text-slate-500 dark:text-slate-400 italic">${teksCatatan}</td>
+                    <td class="p-4 text-right">${formatRupiah(item.omzet)}</td>
+                    <td class="p-4 text-right text-slate-500 dark:text-slate-400">${formatRupiah(item.modal)}</td>
+                    <td class="p-4 text-right text-amber-600 dark:text-amber-500">${formatRupiah(item.pph)}</td>
+                    <td class="p-4 text-right text-emerald-600 dark:text-emerald-400 font-bold">${formatRupiah(item.laba)}</td>
+                    <td class="p-4 text-center">
+                        <button onclick="hapusBaris(${originalIndex})" class="text-red-400 hover:text-red-600 p-1">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            document.getElementById('total-omzet').innerText = formatRupiah(totalOmzet);
+            document.getElementById('total-modal').innerText = formatRupiah(totalModal);
+            document.getElementById('total-pph').innerText = formatRupiah(totalPph);
+            document.getElementById('total-laba').innerText = formatRupiah(totalLaba);
+        }
+
+        // Submit Form
+        document.getElementById('bookkeepingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const tanggal = document.getElementById('input-tanggal').value;
+            const produk = document.getElementById('input-produk').value;
+            const omzet = parseFloat(inputOmzet.value) || 0;
+            const modal = parseFloat(inputModal.value) || 0;
+            const catatan = document.getElementById('input-catatan').value;
+            const pph = omzet * 0.005;
+            const laba = omzet - modal - pph;
+            dataPembukuan.push({ tanggal, produk, omzet, modal, pph, laba, catatan });
+            
+            // Mengurutkan data terbaru di atas
+            dataPembukuan.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+
+            localStorage.setItem('pembukuan_arta', JSON.stringify(dataPembukuan));
+            document.getElementById('input-produk').value = "";
+            inputOmzet.value = "";
+            inputModal.value = "";
+            document.getElementById('input-catatan').value = "";
+            hitungKalkulasiLive();
+            
+            // Setel filter ke 'Semua Bulan' agar transaksi yang baru ditambah langsung terlihat
+            filterBulan.value = "all";
+            renderDashboard();
+        });
+
+        // Hapus Baris
+        function hapusBaris(index) {
+            if (confirm("Hapus data transaksi ini?")) {
+                dataPembukuan.splice(index, 1);
+                localStorage.setItem('pembukuan_arta', JSON.stringify(dataPembukuan));
+                renderDashboard();
+            }
+        }
+
+        // Hapus Semua
+        function clearAllData() {
+            if (confirm("Apakah Anda yakin ingin menghapus SELURUH riwayat pembukuan? Tindakan ini tidak dapat dibatalkan.")) {
+                dataPembukuan = [];
+                localStorage.removeItem('pembukuan_arta');
+                renderDashboard();
+            }
+        }
+
+        renderDashboard();
+    </script>
+</body>
+</html>
